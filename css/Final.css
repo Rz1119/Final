@@ -1,0 +1,526 @@
+:root{
+    --white:rgba(255, 255, 255, 1);
+    --white_alpha:rgba(255, 255, 255, 0.3);
+    --themecolor:rgb(255, 255, 255);
+    --themecolor_dark:rgb(60, 60, 60);
+
+    --textcolor:rgb(85, 116, 255);
+    --textcolor_l:rgba(233, 0, 0, 0.3);
+    --textcolor_d:rgb(60, 60, 60);
+    --textcolor_h:rgba(240, 180, 40, 1);
+    --textshadow:rgba(17, 50, 112, 0.419);
+
+    --swiper-theme-color:rgba(188, 108, 37, 1);
+}
+
+body{
+    padding: 0;
+    margin: 0;
+    font-size: 1.3rem;
+    color:var(--textcolor);
+    background: var(--themecolor);
+    font-family: "Montserrat", "Noto Sans TC", sans-serif;
+	/*font-family: "Montserrat", "Noto Serif TC", sans-serif;*/
+}
+
+::selection{
+    background: var(--textcolor_h);
+    color: var(--white);
+}
+
+a{
+    text-decoration: none;
+    color: var(--textcolor);
+    display: inline-block;
+}
+
+a:hover{
+    color: var(--textcolor_h);
+}
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px); /* 毛玻璃特效 */
+  z-index: 1000;
+
+  display: flex;
+  justify-content: space-between; /* 左右元素貼齊兩端 */
+  align-items: center;            /* 內部元素垂直置中 */
+  padding: 0 80px;                /* 左右邊距 */
+  box-sizing: border-box;         /* 寬度鎖定 */
+}
+
+#menu-toggle {
+    display: none;
+}
+
+
+h2{
+  font-size: 30px;
+  margin: 10px 0;
+  color: rgba(0, 0, 0, 1.0);
+}
+
+nav {
+  font-size: 20px;
+  color: rgb(61, 61, 61);
+  font-weight: 600;  /* 字體加粗 */
+  letter-spacing: 1px; /* 增加字距 */
+}
+
+nav a {
+  margin: 0 10px;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+nav a:hover {
+  color: #aaaaaa;
+  text-decoration: none;
+}
+
+/* swiper */
+.swiper {
+    margin: 0 auto;          /* 拿掉左右 100px 外距，改用上下留白例如 margin: 40px auto; */
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    background-color: #f4f2ee; /* 填滿你要的背景色，或改成漸層／背景圖 */
+    box-sizing: border-box;
+}
+
+.swiper-slide {
+    position: relative;        /* 確保 h1 的 absolute 是相對於 slide */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: inherit;
+}
+
+.swiper-slide h1 {
+    position: absolute;
+    top: 18%;
+    left: 40%;
+    transform: translate(-50%, -50%);
+    font-size: 150px;
+    color: rgba(0, 0, 0, 0.8);
+    z-index: 2;
+}
+
+.swiper-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.5;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22), 0 4px 10px rgba(0, 0, 0, 0.12);
+    border-radius: 12px;
+}
+
+.swiper-pagination-bullet {
+    width: 20px;
+    height: 20px;
+}
+
+/* ===== TODO 便利貼（純 CSS，不用圖片） ===== */
+
+/* 兩個面板疊在同一格，外框高度 = 較高的那一個，
+   所以「未完成」和「已完成」的便利貼大小永遠一樣 */
+article:has(> .todo-panel) {
+    display: grid;
+}
+
+.todo-panel {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    visibility: hidden;      /* 取代原本的 display:none */
+}
+
+.todo-panel.is-active {
+    visibility: visible;     /* 取代原本的 display:block */
+}
+
+.note-box {
+    position: relative;
+    flex: 1;
+    width: 80%;
+    margin: 100px auto;
+    box-sizing: border-box;
+    background: linear-gradient(160deg, #fff6a8 0%, #ffe978 100%);
+    border-radius: 4px;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18),
+                0 3px 8px rgba(0, 0, 0, 0.10);
+}
+
+/* 上方的膠帶 */
+.note-box::before {
+    content: "";
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    width: 120px;
+    height: 32px;
+    transform: translateX(-50%) rotate(-2deg);
+    background: rgba(255, 255, 255, 0.55);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+/* 原本的便利貼圖片不再使用（HTML 的 <img> 可留著，也可刪掉） */
+.note-box img {
+    display: none;
+}
+
+.note-box ul {
+    margin: 0;
+    padding: 56px 40px 40px;
+    list-style: none;
+    color: var(--textcolor_d);
+    font-weight: 600;
+    line-height: 1.8;
+}
+
+.note-box li p {
+    margin: 4px 0 10px;
+    font-size: 0.85rem;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+/* 燈箱 */
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.78);
+    z-index: 2000000;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+.lightbox.is-open {
+    display: flex;
+}
+
+.lightbox-inner {
+    position: relative;
+    max-width: min(90vw, 960px);
+    max-height: 88vh;
+    background: var(--white);
+    padding: 16px;
+    border-radius: 6px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    text-align: center;
+}
+
+.lightbox-inner img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(88vh - 76px);
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 36px;     
+    right: 42px;    
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    color: rgba(34, 34, 34, 0.761);
+    font-size: 48px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.lightbox-close:hover {
+    background: var(--textcolor);
+}
+
+#lightbox-caption {
+    margin: 10px 0 0;
+    font-size: 0.95rem;
+    color: var(--textcolor_d);
+}
+
+/*section*/
+section{
+    display:flex;
+    flex-direction: column;
+
+    width: 80%;
+    margin: auto;
+    margin-top: 80px;
+}
+
+section h1{
+    flex:1;
+    text-align: center;
+    font-family: "Moirai One", system-ui;
+}
+
+/*aside*/
+
+aside{
+    flex:1;
+    display:flex;
+    line-height: 3em;
+}
+
+aside .list{
+    flex:1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-top: solid 5px var(--themecolor);
+}
+
+.list:hover{
+    border-top: solid 5px var(--textcolor);
+    cursor:pointer;
+}
+
+.list.active{
+    border-top: solid 5px var(--textcolor);
+    cursor:pointer;
+}
+
+aside .ch_bg{
+    border-top: solid 5px var(--textcolor);
+}
+
+/*article*/
+article{
+	flex:1;
+    height: auto;
+    overflow: hidden;
+}
+
+/*content*/
+.content{
+    width:100%;
+    height:auto;
+    padding: 20px;
+    box-sizing: border-box;
+
+    display:flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+
+
+/* 全白背景 + 強制四個橫向並排（不換行） */
+section:has(.example2) {
+    background: #ffffff;
+    padding: 36px 24px 48px;
+    box-sizing: border-box;
+}
+
+.example2 {
+    --icon-size: 140px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20vh;        
+    width: 100%;
+    background: #ffffff;
+    margin-top: 120px;
+}
+
+/* 取消圓形白底，改成桌布捷徑欄位 */
+.circle {
+    flex: 0 0 auto;
+    width: auto;
+    height: auto;
+    background: transparent;
+    border-radius: 0;
+    overflow: visible;
+}
+
+.circle a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: var(--icon-size); /* 原本 84px，改成讀變數 */
+    background: transparent;
+    text-align: center;
+}
+
+.circle img {
+    width: var(--icon-size); /* 原本 84px，改成讀變數 */
+    height: var(--icon-size);/* 原本 84px，改成讀變數 */
+    object-fit: contain;
+    display: block;
+    margin-bottom: 20px;
+    background: transparent;
+}
+
+/* 文字限制在圖片寬度內，超出就換行 */
+.circle h2 {
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    font-size: 1.3rem;
+    line-height: 1.25;
+    color: var(--textcolor_d);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+/* 桌機捷徑感不顯示多餘副標 */
+.circle p {
+    display: none;
+}
+
+/*totop*/
+
+.totopbt{
+    position:fixed;
+    right:20px;
+    bottom: 20px;
+    z-index: 1000000;
+}
+
+.totopbt a{
+    display:block;
+	width:50px;
+	height:50px;
+    border-radius: 50%;
+    text-align: center;
+    line-height:50px;
+    background:var(--textcolor);
+    color:var(--white);
+}
+
+.totopbt a:hover{
+    background:var(--themecolor_dark);
+    color:var(--white);
+}
+
+/*footer*/
+footer{
+    clear: both;
+    width: 100%;
+    padding: 50px 0px;
+    text-align: center;
+}
+
+/*for tablets*/
+@media only screen and (max-width: 1200px) {
+}
+
+/*for mobile*/
+@media only screen and (max-width: 768px) {
+
+body{
+    font-size: 1.3rem;
+    padding-top: 56px;            /* 讓出固定 header 的高度，hero 不再被蓋住 */
+}
+
+/*header：縮小左右邊距，右邊留空間給選單圖示*/
+header{
+    padding: 0 64px 0 16px;
+    min-height: 56px;
+}
+
+header h2{
+    font-size: 22px;
+    white-space: nowrap;
+}
+
+/*menu*/
+.menu{
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    display: block;
+}
+
+.menu:hover{
+    cursor: pointer;
+}
+
+.menu svg{
+    display: block;
+    width: 100%;
+    stroke: rgba(60, 42, 28, 1);
+}
+
+/*nav*/
+nav{
+    font-size: 16px;
+    flex-direction: column;
+}
+
+nav a{
+    margin: 0;
+    border-top: solid 1px var(--themecolor);
+}
+
+/*hero 標題：置中、字級隨螢幕縮放*/
+.swiper-slide h1{
+    top: 50%;
+    left: 50%;
+    width: 90%;
+    text-align: center;
+    font-size: clamp(28px, 9vw, 56px);
+    line-height: 1.2;
+}
+
+/*section*/
+section{
+    width: 92%;
+    margin-top: 48px;
+}
+
+/*article*/
+article{
+    height: auto;
+    flex: none;
+    overflow: hidden;
+}
+
+.content{
+    height: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+/*TODO 便利貼*/
+.note-box{
+    width: 100%;
+    margin: 40px auto;
+}
+
+.note-box ul{
+    padding: 48px 20px 32px;
+    font-size: 1rem;
+}
+
+/*最後四個圖示：由上到下直排*/
+.example2{
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.example2 .circle a{
+    --icon-size: 120px;
+}
+
+}
+

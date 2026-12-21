@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>working...</title>
+
+<!-- swiper -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js" defer></script>
+
+<!-- original -->
+<link href="css/Final.css" rel="stylesheet" type="text/css">
+<script src="https://code.jquery.com/jquery-latest.min.js" defer></script>
+<script src="js/Final.js" defer></script>
+</head>
+
+<body id="gototop">
+
+<header>
+   <h2>Work Time</h2>
+
+    <div class="menu" role="button" tabindex="0" aria-label="切換選單">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+            <path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z" stroke="currentColor"/>
+        </svg>
+    </div>
+
+    <nav>
+        <a href="index.html" class="nav-item">Work</a>
+    </nav>
+</header>
+
+<!-- swiper -->
+<div class="swiper mySwiper">
+    <div class="swiper-wrapper">
+        <div class="swiper-slide">
+            <img src="images/12.jpeg" alt="hero">
+            <h1>My Final Assignment</h1>
+        </div>
+    </div>
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-pagination"></div>
+</div>
+
+<!-- todo list -->
+<section>
+    <h1>To-Do List</h1>
+
+    <aside>
+        <div class="list active" data-file="sea" data-panel="sea">未完成的</div>
+        <div class="list" data-file="insect" data-panel="insect">已完成的</div>
+    </aside>
+
+    <article>
+        <div class="todo-panel is-active" data-panel="sea">
+            <div class="note-box">
+                <img src="images/note2.jpeg" alt="便利貼">
+                <ul>
+                    <li>☐ 網頁設計
+                        <p>網頁設計是指創建和設計網站的過程，涉及到前端和後端技術。學習網頁設計可以幫助你理解如何構建用戶友好的網站，並掌握 HTML、CSS、JavaScript 等技術，以實現互動性和美觀的網頁效果。</p>
+                        <p>• HTML 理解 ●●●○○○○○○○ 30%</p>
+                        <p>• CSS 理解 ●●●○○○○○○○ 30%</p>
+                        <p>• JS 理解 ○○○○○○○○○○ 0%</p>
+                    </li>
+                    <li>☐ Blender 建模
+                        <p>Blender 是一個免費且開源的 3D 建模軟體，適合用於創建三維模型、動畫、遊戲資產等。學習 Blender 可以幫助你掌握 3D 設計的基本技能，並能夠將你的創意轉化為可視化的作品。</p>
+                        <p>• 目前進度 ●●●●●●●○○○ 67%</p>
+                    </li>
+                    <li>☐ 包裝作業
+                        <p>包裝作業是指設計和製作產品包裝的過程，涉及到材料選擇、結構設計、圖形設計等方面。學習包裝設計可以幫助你了解如何創造吸引消費者的包裝，並提升產品的市場競爭力。</p>
+                        <p>• 花費 ●●●●●●●●●●●●●●●●●●●● 200%</p>
+                        <p>• 作品完整度 ●●●●●●○○○○ 67%</p>
+                    </li>
+                    <li>☐ 裝幀設計
+                        <p>裝幀設計是指書籍、雜誌等印刷品的封面和內頁設計，涉及到排版、圖形設計、材質選擇等方面。學習裝幀設計可以幫助你掌握如何創造具有視覺吸引力和閱讀舒適性的印刷品，提升作品的整體質感。</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="todo-panel" data-panel="insect">
+            <div class="note-box">
+                <img src="images/note2.jpeg" alt="便利貼">
+                <ul>
+                    <li>無</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+</section>
+
+<!-- circle section -->
+<section>
+    <h1>Start Your Work</h1>
+    <article class="example2">
+        <div class="circle">
+            <a class="fancybox" rel="gallery1" href="images/ai02.png" title="Adobe Illustrator 2026">
+                <img src="images/ai.png" alt="Adobe Illustrator 2026">
+                <h2>Adobe Illustrator 2026</h2>
+            </a>
+        </div>
+
+        <div class="circle">
+            <a class="fancybox" rel="gallery1" href="images/ps02.png" title="Adobe Photoshop 2026">
+                <img src="images/ps.png" alt="Adobe Photoshop 2026">
+                <h2>Adobe Photoshop 2026</h2>
+            </a>
+        </div>
+
+        <div class="circle">
+            <a class="fancybox" rel="gallery1" href="images/bl02.png" title="Blender 5.2">
+                <img src="images/bl.png" alt="Blender 5.2">
+                <h2>Blender 5.2</h2>
+            </a>
+        </div>
+
+        <div class="circle">
+            <a class="fancybox" rel="gallery1" href="images/vs02.png" title="Visual Studio Code">
+                <img src="images/vs.jpg" alt="Visual Studio Code">
+                <h2>Visual Studio Code</h2>
+            </a>
+        </div>
+    </article>
+</section>
+
+<!-- 燈箱（右上角 × 關閉） -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-inner">
+        <button type="button" class="lightbox-close" aria-label="關閉燈箱">&times;</button>
+        <img id="lightbox-img" src="" alt="">
+        <p id="lightbox-caption"></p>
+    </div>
+</div>
+
+<!-- totop -->
+<div class="totopbt">
+    <a href="#gototop">top</a>
+</div>
+
+<!-- footer -->
+<footer></footer>
+
+</body>
+</html>

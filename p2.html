@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>working...</title>
+
+<link href="css/p2.css" rel="stylesheet" type="text/css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="js/bottles.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+<script src="js/p2.js" defer></script>
+</head>
+
+<body id="gototop">
+
+    <header>
+        <h1>Break Time</h1>
+        <nav>
+            <a href="index.html" class="nav-item">Work</a>
+        </nav>
+    </header>
+
+    <!-- 抽籤（移到最上面） -->
+    <section class="draw-section">
+        <h1>我應該做作業嗎?</h1>
+
+        <button type="button" class="draw-trigger" id="draw-trigger" aria-label="線上求籤">
+            <img src="images/Q.png" alt="籤筒" class="draw-tube">
+            <span>線上求籤</span>
+            <span>公益免費，隨心請示。籤詩不是定數，而是慈悲的指引。</span>
+        </button>
+    </section>
+
+    <!-- 休息一下 -->
+    <section>
+        <h1>Take a break</h1>
+        <article class="example2">
+            <div class="circle">
+                <a class="fancybox" href="images/ig02.jpg"
+                   data-images="images/ig02.jpg,images/ig03.jpg,images/ig04.jpg,images/ig05.jpg,images/ig06.jpg"
+                   title="Instagram">
+                    <img src="images/ig.jpg" alt="Instagram">
+                    <h2>Instagram</h2>
+                </a>
+            </div>
+
+            <div class="circle">
+                <a class="fancybox" href="images/th02.jpg"
+                   data-images="images/th02.jpg,images/th03.jpg,images/th04.jpg,images/th05.jpg"
+                   title="Threads">
+                    <img src="images/th.png" alt="Threads">
+                    <h2>Threads</h2>
+                </a>
+            </div>
+        </article>
+    </section>
+
+    <!-- 放鬆一下 -->
+    <section class="relax-section">
+        <h1>放鬆一下</h1>
+
+        <div class="bottle-field">
+
+            <div class="bottle-float bottle-1">
+                <div class="bottle-viewer" data-model="assets/b1.glb" aria-label="酒瓶 1"></div>
+            </div>
+
+            <div class="bottle-float bottle-2">
+                <div class="bottle-viewer" data-model="assets/b2.glb" aria-label="酒瓶 2"></div>
+            </div>
+
+            <div class="bottle-float bottle-3">
+                <div class="bottle-viewer" data-model="assets/b3.glb" aria-label="酒瓶 3"></div>
+            </div>
+
+  <!-- 水果 -->
+            <div class="bottle-float fruit-1">
+                <div class="bottle-viewer" data-model="assets/banana.glb" aria-label="水果 1"></div>
+            </div>
+
+            <div class="bottle-float fruit-2">
+                <div class="bottle-viewer" data-model="assets/peal.glb" aria-label="水果 2"></div>
+            </div>
+
+            <div class="bottle-float fruit-3">
+                <div class="bottle-viewer" data-model="assets/peal2.glb" aria-label="水果 3"></div>
+            </div>
+
+            <div class="bottle-float fruit-4">
+                <div class="bottle-viewer" data-model="assets/lemon.glb" aria-label="水果 4"></div>
+            </div>
+
+            <div class="bottle-float fruit-5">
+                <div class="bottle-viewer" data-model="assets/apple.glb" aria-label="水果 5"></div>
+            </div>
+
+            
+            <div class="bottle-float fruit-6">
+                <div class="bottle-viewer" data-model="assets/apple2.glb" aria-label="水果 5"></div>
+            </div>
+
+
+        </div>
+    </section>
+
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <div class="lightbox-inner">
+            <button type="button" class="lightbox-close" aria-label="關閉燈箱">&times;</button>
+            <button type="button" class="lightbox-prev" aria-label="上一張">&#10094;</button>
+            <img id="lightbox-img" src="" alt="">
+            <button type="button" class="lightbox-next" aria-label="下一張">&#10095;</button>
+            <div class="lightbox-dots" aria-hidden="true"></div>
+            <p id="lightbox-caption"></p>
+        </div>
+    </div>
+
+    <div class="totopbt">
+        <a href="#gototop">top</a>
+    </div>
+
+</body>
+</html>

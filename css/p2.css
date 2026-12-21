@@ -1,0 +1,573 @@
+:root{
+    --white:rgba(255, 255, 255, 1);
+    --themecolor:rgb(255, 255, 255);
+
+    --textcolor:rgb(85, 116, 255);
+    --textcolor_d:rgb(60, 60, 60);
+    --textcolor_h:rgba(240, 180, 40, 1);
+}
+
+body{
+    padding: 0;
+    margin: 0;
+    font-size: 1.3rem;
+    color:var(--textcolor);
+    background: var(--themecolor);
+    font-family: "Montserrat", "Noto Sans TC", sans-serif;
+}
+
+::selection{
+    background: var(--textcolor_h);
+    color: var(--white);
+}
+
+a{
+    text-decoration: none;
+    color: var(--textcolor);
+    display: inline-block;
+}
+
+a:hover{
+    color: var(--textcolor_h);
+}
+
+/* ===== 導覽列 ===== */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 80px;
+    box-sizing: border-box;
+}
+
+h1{
+    font-size: 30px;
+    margin: 10px 0;
+    color: rgba(0, 0, 0, 1.0);
+}
+
+nav {
+    font-size: 20px;
+    color: rgb(61, 61, 61);
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+nav a {
+    margin: 0 10px;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+nav a:hover {
+    color: #aaaaaa;
+}
+
+/* ===== 燈箱 ===== */
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.78);
+    z-index: 2000000;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+.lightbox.is-open {
+    display: flex;
+}
+
+.lightbox-inner {
+    position: relative;
+    max-width: min(90vw, 960px);
+    max-height: 88vh;
+    background: var(--white);
+    padding: 16px;
+    border-radius: 6px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    text-align: center;
+}
+
+.lightbox-inner img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(88vh - 76px);
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 36px;
+    right: 42px;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    color: rgba(34, 34, 34, 0.761);
+    font-size: 48px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.lightbox-close:hover {
+    background: var(--textcolor);
+}
+
+#lightbox-caption {
+    margin: 10px 0 0;
+    font-size: 0.95rem;
+    color: var(--textcolor_d);
+}
+
+.lightbox-prev,
+.lightbox-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.35);
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.45;
+    transition: opacity 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.lightbox-prev { left: 24px; }
+.lightbox-next { right: 24px; }
+
+.lightbox-inner:hover .lightbox-prev,
+.lightbox-inner:hover .lightbox-next {
+    opacity: 0.85;
+}
+
+.lightbox-prev:hover {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.75);
+    transform: translateY(-50%) translateX(-3px);
+}
+
+.lightbox-next:hover {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.75);
+    transform: translateY(-50%) translateX(3px);
+}
+
+.lightbox-inner.has-gallery #lightbox-img {
+    cursor: ew-resize;
+}
+
+.lightbox-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.lightbox-dots:empty {
+    display: none;
+}
+
+.lightbox-dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.22);
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.lightbox-dot.is-active {
+    background: var(--textcolor, #5574ff);
+    transform: scale(1.25);
+}
+
+/* ===== section ===== */
+section {
+    display: flex;
+    flex-direction: column;
+    width: 80%;
+    margin: 80px auto 0;
+}
+
+section h1 {
+    flex: 1;
+    text-align: center;
+    font-family: "Moirai One", system-ui;
+}
+
+article {
+    flex: 1;
+    height: auto;
+    overflow: hidden;
+}
+
+/* ===== 抽籤（現在在最上面） ===== */
+.draw-section {
+    align-items: center;
+    gap: 16px;
+    margin: 100px auto 0;
+    text-align: center;
+}
+
+.draw-trigger {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    max-width: 100%;
+}
+
+.draw-trigger span {
+    font-size: 1.4rem;
+}
+
+.draw-tube {
+    width: 500px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.draw-trigger.is-shaking .draw-tube {
+    animation: draw-shake 0.6s ease-in-out;
+}
+
+@keyframes draw-shake {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-12deg); }
+    50% { transform: rotate(12deg); }
+    75% { transform: rotate(-8deg); }
+}
+
+/* ===== 休息一下（社群圖示） ===== */
+section:has(.example2) {
+    padding: 36px 24px 48px;
+    box-sizing: border-box;
+}
+
+.example2 {
+    --icon-size: 140px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20vh;
+    width: 100%;
+    margin-top: 120px;
+}
+
+.circle {
+    flex: 0 0 auto;
+}
+
+.circle a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: var(--icon-size);
+    text-align: center;
+}
+
+.circle img {
+    width: var(--icon-size);
+    height: var(--icon-size);
+    object-fit: contain;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.circle h2 {
+    margin: 0;
+    width: 100%;
+    font-size: 1.3rem;
+    line-height: 1.25;
+    color: var(--textcolor_d);
+    overflow-wrap: anywhere;
+}
+
+/* ===== totop ===== */
+.totopbt {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1000000;
+}
+
+.totopbt a {
+    display: block;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 50px;
+    background: var(--textcolor);
+    color: var(--white);
+}
+
+.totopbt a:hover {
+    background: var(--textcolor_h);
+    color: var(--white);
+}
+
+/* ===== RWD：平板與手機 ===== */
+@media (max-width: 768px) {
+    header {
+        padding: 0 20px;
+    }
+
+    h1 { font-size: 22px; }
+    nav { font-size: 16px; }
+
+    section {
+        width: 90%;
+    }
+
+    .draw-section {
+        margin-top: 80px;
+    }
+
+    .draw-tube {
+        width: 280px;
+    }
+
+    .draw-trigger span {
+        font-size: 1.1rem;
+    }
+
+    .example2 {
+        --icon-size: 120px;
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+        margin-top: 40px;
+    }
+
+    .lightbox {
+        padding: 12px;
+    }
+
+    .lightbox-inner {
+        padding: 12px;
+    }
+
+    .lightbox-close {
+        top: 12px;
+        right: 12px;
+        width: 40px;
+        height: 40px;
+        font-size: 32px;
+    }
+
+    .lightbox-prev,
+    .lightbox-next {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+    }
+
+    .lightbox-prev { left: 12px; }
+    .lightbox-next { right: 12px; }
+}
+
+/* ===== 放鬆一下（漂浮酒瓶） ===== */
+.relax-section {
+    margin-bottom: 120px;
+}
+
+.bottle-field {
+    position: relative;
+    width: 95vw;
+    height: 70vw;   /* 三個大瓶子錯落需要的高度，隨螢幕寬度縮放 */
+}
+
+.bottle-float {
+    position: absolute;
+    pointer-events: none;
+    animation-name: slow-float;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+}
+
+.bottle-float:hover {
+    animation-play-state: paused;
+}
+
+.bottle-viewer {
+    width: 100%;
+    height: 100%;
+    pointer-events: auto;
+    touch-action: none;   /* 拖曳時不捲動頁面 */
+    cursor: grab;
+    background: transparent;
+    border: none;
+    outline: none;
+}
+
+.bottle-viewer:active {
+    cursor: grabbing;
+}
+
+.bottle-viewer:focus,
+.bottle-viewer:focus-visible {
+    outline: none;
+}
+
+.bottle-viewer canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+@keyframes slow-float {
+    0%, 100% {
+        transform: translateY(16px);
+    }
+    50% {
+        transform: translateY(-16px);
+    }
+}
+
+/* 1 號酒瓶 */
+.bottle-1 {
+    top: 0;
+    left: 0vw;
+    width: 33vw;
+    height: 33vw;
+    animation-duration: 6s;
+    animation-delay: 0s;
+}
+
+/* 2 號酒瓶 */
+.bottle-2 {
+    top: 11vw;
+    right: 7vw;
+    width: 32vw;
+    height: 32vw;
+    animation-duration: 10s;
+    animation-delay: -3s;
+}
+
+/* 3 號酒瓶 */
+.bottle-3 {
+    top: 28vw;
+    left: 28vw;
+    width: 33vw;
+    height: 33vw;
+    animation-duration: 6.2s;
+    animation-delay: -5.5s;
+}
+
+/* ===== 水果（散落在酒瓶之間） ===== */
+.fruit-1 {
+    top: 8vw;
+    left: 43vw;
+    width: 18vw;
+    height: 18vw;
+    animation-duration: 7.5s;
+    animation-delay: -1s;
+}
+
+.fruit-2 {
+    top: 30vw;
+    left: 13vw;
+    width: 24vw;
+    height: 24vw;
+    animation-duration: 6s;
+    animation-delay: -4s;
+}
+
+.fruit-3 {
+    top: 36vw;
+    left: 0vw;
+    width: 24vw;
+    height: 24vw;
+    animation-duration: 5s;
+    animation-delay: -2.5s;
+}
+
+.fruit-4 {
+    top: 16vw;
+    right: 20vw;
+    width: 13vw;
+    height: 13vw;
+    animation-duration: 7s;
+    animation-delay: -6s;
+}
+
+.fruit-5 {
+    top: 5vw;
+    right: 85vw;
+    width: 13vw;
+    height: 13vw;
+    animation-duration: 7s;
+    animation-delay: -3s;
+}
+
+.fruit-6 {
+    top: 38vw;
+    right: 12vw;
+    width: 13vw;
+    height: 13vw;
+    animation-duration: 11s;
+    animation-delay: -3s;
+}
+
+/* 手機版：酒瓶改成由上到下，左右錯開（要放在酒瓶規則後面才會生效） */
+@media (max-width: 768px) {
+    .bottle-field {
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .bottle-float {
+        position: relative;
+        top: auto;
+        left: auto;
+        right: auto;
+    }
+
+   .bottle-float.fruit-1,
+    .bottle-float.fruit-2,
+    .bottle-float.fruit-3,
+    .bottle-float.fruit-4,
+    .bottle-float.fruit-5,
+    .bottle-float.fruit-6 {
+        width: 36vw;
+        height: 36vw;
+    }
+
+    .fruit-1 { align-self: flex-end; }
+    .fruit-2 { align-self: flex-start; }
+    .fruit-3 { align-self: center; }
+    .fruit-4 { align-self: flex-end; }
+    .fruit-5 { align-self: flex-end; }
+    .fruit-6 { align-self: flex-start; }
+}
