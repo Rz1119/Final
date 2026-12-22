@@ -13,10 +13,69 @@ $(function () {
         $nav.stop(true, true).slideToggle(200);
     });
 
+    // ===== To-Do List：從 JSON 讀取資料 =====
+
+    // 把數字變成方塊，例如 (3, 10) → ■■■□□□□□□□
+    function makeBar(value, max) {
+        return "■".repeat(value) + "□".repeat(max - value);
+    }
+
+    // 建立一個項目 <li>
+    function makeItem(task) {
+        const $li = $("<li>");
+
+        $li.append(task.done ? "☑ " : "☐ ");
+        $li.append($("<span>").addClass("todo-heading").text(task.title));
+
+        if (task.description) {
+            $li.append($("<p>").text(task.description));
+        }
+
+        $.each(task.details || [], function (_, item) {
+            let text = "• " + item.label;
+
+            // 有 max 才畫進度條，沒有就只顯示文字
+            if (item.max) {
+                text += " " + makeBar(item.value, item.max);
+            }
+
+            $li.append($("<p>").text(text));
+        });
+
+        return $li;
+    }
+
+    // 把項目放進指定的便利貼
+    function renderPanel(panel, tasks, emptyText) {
+        const $ul = $(`.todo-panel[data-panel="${panel}"] ul`).empty();
+
+        if (tasks.length === 0) {
+            $ul.append(makeItem({ title: "無", description: emptyText }));
+            return;
+        }
+
+        $.each(tasks, function (_, task) {
+            $ul.append(makeItem(task));
+        });
+    }
+
+    $.getJSON("js/todo.json")
+        .done(function (data) {
+            const todoTasks = data.tasks.filter(task => !task.done);
+            const doneTasks = data.tasks.filter(task => task.done);
+
+            renderPanel("todo", todoTasks, data.emptyMessage.todo);
+            renderPanel("done", doneTasks, data.emptyMessage.done);
+        })
+        .fail(function (_, status, error) {
+            console.error("todo.json 讀取失敗：", status, error);
+            $(".todo-panel ul").html("<li>資料讀取失敗，請確認 js/todo.json</li>");
+        });
+
     // To-Do List 頁籤切換
     $("aside .list").on("click", function () {
         const $this = $(this);
-        const panel = $this.data("panel") || $this.data("file");
+        const panel = $this.data("panel");
 
         $this.addClass("active").siblings().removeClass("active");
         $(".todo-panel").removeClass("is-active");

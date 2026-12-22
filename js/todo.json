@@ -1,0 +1,43 @@
+{
+  "emptyMessage": {
+    "todo": "所有作業都完成了！",
+    "done": "一項作業都沒有完成。"
+  },
+  "tasks": [
+    {
+      "title": "網頁設計",
+      "done": false,
+      "description": "網頁設計是指創建和設計網站的過程，涉及到前端和後端技術。學習網頁設計可以幫助你理解如何構建用戶友好的網站，並掌握 HTML、CSS、JavaScript 等技術，以實現互動性和美觀的網頁效果。",
+      "details": [
+        { "label": "HTML", "value": 3, "max": 10 },
+        { "label": "CSS", "value": 3, "max": 10 },
+        { "label": "JS", "value": 1, "max": 10 }
+      ]
+    },
+    {
+      "title": "Blender",
+      "done": false,
+      "description": "Blender 是一個免費且開源的 3D 建模軟體，適合用於創建三維模型、動畫、遊戲資產等。學習 Blender 可以幫助你掌握 3D 設計的基本技能，並能夠將你的創意轉化為可視化的作品。",
+      "details": [
+        { "label": "進度", "value": 5, "max": 8 }
+      ]
+    },
+    {
+      "title": "包裝作業",
+      "done": false,
+      "description": "包裝作業是指設計和製作產品包裝的過程，涉及到材料選擇、結構設計、圖形設計等方面。學習包裝設計可以幫助你了解如何創造吸引消費者的包裝，並提升產品的市場競爭力。",
+      "details": [
+        { "label": "花費", "value": 20, "max": 20 },
+        { "label": "完整度", "value": 5, "max": 8 }
+      ]
+    },
+    {
+      "title": "裝幀設計",
+      "done": false,
+      "description": "裝幀設計是指書籍、雜誌等印刷品的封面和內頁設計，涉及到排版、圖形設計、材質選擇等方面。學習裝幀設計可以幫助你掌握如何創造具有視覺吸引力和閱讀舒適性的印刷品，提升作品的整體質感。",
+      "details": [
+        { "label": "已二退" }
+      ]
+    }
+  ]
+}
