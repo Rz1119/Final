@@ -1,86 +1,85 @@
-:root{
-    --white:rgba(255, 255, 255, 1);
-    --white_alpha:rgba(255, 255, 255, 0.3);
-    --themecolor:rgb(255, 255, 255);
-    --themecolor_dark:rgb(60, 60, 60);
+:root {
+    --white: rgba(255, 255, 255, 1);
+    --white_alpha: rgba(255, 255, 255, 0.3);
+    --themecolor: rgb(255, 255, 255);
+    --themecolor_dark: rgb(60, 60, 60);
 
-    --textcolor:rgb(85, 116, 255);
-    --textcolor_l:rgba(233, 0, 0, 0.3);
-    --textcolor_d:rgb(60, 60, 60);
-    --textcolor_h:rgba(240, 180, 40, 1);
-    --textshadow:rgba(17, 50, 112, 0.419);
+    --textcolor: rgb(137, 41, 41);
+    --textcolor_l: rgba(233, 0, 0, 0.3);
+    --textcolor_d: rgb(60, 60, 60);
+    --textcolor_h: rgba(240, 180, 40, 1);
+    --textshadow: rgba(17, 50, 112, 0.419);
 
-    --swiper-theme-color:rgba(188, 108, 37, 1);
+    --swiper-theme-color: rgba(188, 108, 37, 1);
 }
 
-body{
+body {
     padding: 0;
     margin: 0;
     font-size: 1.3rem;
-    color:var(--textcolor);
+    color: var(--textcolor);
     background: var(--themecolor);
     font-family: "Montserrat", "Noto Sans TC", sans-serif;
-	/*font-family: "Montserrat", "Noto Serif TC", sans-serif;*/
+    /* font-family: "Montserrat", "Noto Serif TC", sans-serif; */
 }
 
-::selection{
+::selection {
     background: var(--textcolor_h);
     color: var(--white);
 }
 
-a{
+a {
     text-decoration: none;
     color: var(--textcolor);
     display: inline-block;
 }
 
-a:hover{
+a:hover {
     color: var(--textcolor_h);
 }
 
 header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  background-color: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px); /* 毛玻璃特效 */
-  z-index: 1000;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(166, 158, 158, 0.7);
+    backdrop-filter: blur(10px); /* 毛玻璃特效 */
+    z-index: 1000;
 
-  display: flex;
-  justify-content: space-between; /* 左右元素貼齊兩端 */
-  align-items: center;            /* 內部元素垂直置中 */
-  padding: 0 80px;                /* 左右邊距 */
-  box-sizing: border-box;         /* 寬度鎖定 */
+    display: flex;
+    justify-content: space-between; /* 左右元素貼齊兩端 */
+    align-items: center;            /* 內部元素垂直置中 */
+    padding: 0 80px;                /* 左右邊距 */
+    box-sizing: border-box;         /* 寬度鎖定 */
 }
 
 #menu-toggle {
     display: none;
 }
 
-
-h2{
-  font-size: 30px;
-  margin: 10px 0;
-  color: rgba(0, 0, 0, 1.0);
+h2 {
+    font-size: 30px;
+    margin: 10px 0;
+    color: rgba(0, 0, 0, 1.0);
 }
 
 nav {
-  font-size: 20px;
-  color: rgb(61, 61, 61);
-  font-weight: 600;  /* 字體加粗 */
-  letter-spacing: 1px; /* 增加字距 */
+    font-size: 20px;
+    color: rgb(106, 106, 106);
+    font-weight: 600;     /* 字體加粗 */
+    letter-spacing: 1px;  /* 增加字距 */
 }
 
 nav a {
-  margin: 0 10px;
-  padding: 10px;
-  border-radius: 5px;
+    margin: 0 10px;
+    padding: 10px;
+    border-radius: 5px;
 }
 
 nav a:hover {
-  color: #aaaaaa;
-  text-decoration: none;
+    color: #aaaaaa;
+    text-decoration: none;
 }
 
 /* swiper */
@@ -103,10 +102,10 @@ nav a:hover {
 
 .swiper-slide h1 {
     position: absolute;
-    top: 18%;
-    left: 40%;
+    top: 70%;
+    left: 50%;
     transform: translate(-50%, -50%);
-    font-size: 150px;
+    font-size: 46px;
     color: rgba(0, 0, 0, 0.8);
     z-index: 2;
 }
@@ -151,7 +150,7 @@ article:has(> .todo-panel) {
     width: 80%;
     margin: 100px auto;
     box-sizing: border-box;
-    background: linear-gradient(160deg, #fff6a8 0%, #ffe978 100%);
+    background: linear-gradient(160deg, #fffcdd 0%, #fefbeb 100%);
     border-radius: 4px;
     box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18),
                 0 3px 8px rgba(0, 0, 0, 0.10);
@@ -166,7 +165,7 @@ article:has(> .todo-panel) {
     width: 120px;
     height: 32px;
     transform: translateX(-50%) rotate(-2deg);
-    background: rgba(255, 255, 255, 0.55);
+    background: rgba(87, 109, 139, 0.603);
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
 }
 
@@ -176,7 +175,7 @@ article:has(> .todo-panel) {
 }
 
 .note-box ul {
-    margin: 0;
+    margin: 20px;
     padding: 56px 40px 40px;
     list-style: none;
     color: var(--textcolor_d);
@@ -184,11 +183,31 @@ article:has(> .todo-panel) {
     line-height: 1.8;
 }
 
+.note-box .todo-heading {
+    display: inline-block; /* 若想讓 ☐ 和標題分行，改用 block */
+    margin-top: 20px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--textcolor_d);
+}
+
 .note-box li p {
-    margin: 4px 0 10px;
-    font-size: 0.85rem;
+    margin: 6px 0 10px;
+    font-size: 0.75rem;
     font-weight: 400;
-    line-height: 1.4;
+    line-height: 1.5;
+    letter-spacing: 0.06em;  /* 輕微拉開字距 */
+    color: rgba(43, 43, 43, 0.786);
+}
+
+
+h3 {
+    text-align: center;
+    font-size: 1.2rem;
+    color: rgba(62, 62, 62, 0.786);
+    margin-top: 5px;
+    font-weight: 400;
 }
 
 /* 燈箱 */
@@ -229,8 +248,8 @@ article:has(> .todo-panel) {
 
 .lightbox-close {
     position: absolute;
-    top: 36px;     
-    right: 42px;    
+    top: 36px;
+    right: 42px;
     width: 48px;
     height: 48px;
     border: none;
@@ -251,72 +270,60 @@ article:has(> .todo-panel) {
     color: var(--textcolor_d);
 }
 
-/*section*/
-section{
-    display:flex;
+/* section */
+section {
+    display: flex;
     flex-direction: column;
-
     width: 80%;
-    margin: auto;
-    margin-top: 80px;
+    margin: 80px auto 0;
 }
 
-section h1{
-    flex:1;
+section h1 {
+    flex: 1;
     text-align: center;
-    font-family: "Moirai One", system-ui;
+    letter-spacing: 0.03em;
 }
 
-/*aside*/
-
-aside{
-    flex:1;
-    display:flex;
+/* aside */
+aside {
+    flex: 1;
+    display: flex;
     line-height: 3em;
 }
 
-aside .list{
-    flex:1;
+aside .list {
+    margin-top: 40px;
+    flex: 1;
     display: flex;
     justify-content: center;
     align-items: center;
     border-top: solid 5px var(--themecolor);
 }
 
-.list:hover{
+.list:hover,
+.list.active,
+aside .ch_bg {
     border-top: solid 5px var(--textcolor);
-    cursor:pointer;
+    cursor: pointer;
 }
 
-.list.active{
-    border-top: solid 5px var(--textcolor);
-    cursor:pointer;
-}
-
-aside .ch_bg{
-    border-top: solid 5px var(--textcolor);
-}
-
-/*article*/
-article{
-	flex:1;
+/* article */
+article {
+    flex: 1;
     height: auto;
     overflow: hidden;
 }
 
-/*content*/
-.content{
-    width:100%;
-    height:auto;
+/* content */
+.content {
+    width: 100%;
+    height: auto;
     padding: 20px;
     box-sizing: border-box;
-
-    display:flex;
+    display: flex;
     flex-wrap: wrap;
     gap: 10px;
 }
-
-
 
 /* 全白背景 + 強制四個橫向並排（不換行） */
 section:has(.example2) {
@@ -326,13 +333,13 @@ section:has(.example2) {
 }
 
 .example2 {
-    --icon-size: 140px;
+    --icon-size: 8vw; /* 讓圖示大小隨螢幕寬度縮放 */
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
     justify-content: center;
     align-items: flex-start;
-    gap: 20vh;        
+    gap: 15vh;
     width: 100%;
     background: #ffffff;
     margin-top: 120px;
@@ -352,14 +359,14 @@ section:has(.example2) {
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: var(--icon-size); /* 原本 84px，改成讀變數 */
+    width: var(--icon-size);
     background: transparent;
     text-align: center;
 }
 
 .circle img {
-    width: var(--icon-size); /* 原本 84px，改成讀變數 */
-    height: var(--icon-size);/* 原本 84px，改成讀變數 */
+    width: var(--icon-size);
+    height: var(--icon-size);
     object-fit: contain;
     display: block;
     margin-bottom: 20px;
@@ -371,7 +378,7 @@ section:has(.example2) {
     margin: 0;
     width: 100%;
     max-width: 100%;
-    font-size: 1.3rem;
+    font-size: 1rem;
     line-height: 1.25;
     color: var(--textcolor_d);
     overflow-wrap: anywhere;
@@ -383,144 +390,140 @@ section:has(.example2) {
     display: none;
 }
 
-/*totop*/
-
-.totopbt{
-    position:fixed;
-    right:20px;
+/* totop */
+.totopbt {
+    position: fixed;
+    right: 20px;
     bottom: 20px;
     z-index: 1000000;
 }
 
-.totopbt a{
-    display:block;
-	width:50px;
-	height:50px;
+.totopbt a {
+    display: block;
+    width: 50px;
+    height: 50px;
     border-radius: 50%;
     text-align: center;
-    line-height:50px;
-    background:var(--textcolor);
-    color:var(--white);
+    line-height: 50px;
+    background: var(--textcolor);
+    color: var(--white);
 }
 
-.totopbt a:hover{
-    background:var(--themecolor_dark);
-    color:var(--white);
+.totopbt a:hover {
+    background: var(--themecolor_dark);
+    color: var(--white);
 }
 
-/*footer*/
-footer{
+/* footer */
+footer {
     clear: both;
     width: 100%;
-    padding: 50px 0px;
+    padding: 50px 0;
     text-align: center;
 }
 
-/*for tablets*/
+/* for tablets */
 @media only screen and (max-width: 1200px) {
 }
 
-/*for mobile*/
+/* for mobile */
 @media only screen and (max-width: 768px) {
+    body {
+        font-size: 1.3rem;
+        padding-top: 56px; /* 讓出固定 header 的高度，hero 不再被蓋住 */
+    }
 
-body{
-    font-size: 1.3rem;
-    padding-top: 56px;            /* 讓出固定 header 的高度，hero 不再被蓋住 */
+    /* header：縮小左右邊距，右邊留空間給選單圖示 */
+    header {
+        padding: 0 64px 0 16px;
+        min-height: 56px;
+    }
+
+    header h2 {
+        font-size: 22px;
+        white-space: nowrap;
+    }
+
+    /* menu */
+    .menu {
+        position: absolute;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 32px;
+        display: block;
+    }
+
+    .menu:hover {
+        cursor: pointer;
+    }
+
+    .menu svg {
+        display: block;
+        width: 100%;
+        stroke: rgba(60, 42, 28, 1);
+    }
+
+    /* nav */
+    nav {
+        font-size: 16px;
+        flex-direction: column;
+    }
+
+    nav a {
+        margin: 0;
+        border-top: solid 1px var(--themecolor);
+    }
+
+    /* hero 標題：置中、字級隨螢幕縮放 */
+    .swiper-slide h1 {
+        top: 50%;
+        left: 50%;
+        width: 90%;
+        text-align: center;
+        font-size: clamp(28px, 9vw, 56px);
+        line-height: 1.2;
+    }
+
+    /* section */
+    section {
+        width: 92%;
+        margin-top: 48px;
+    }
+
+    /* article */
+    article {
+        height: auto;
+        flex: none;
+        overflow: hidden;
+    }
+
+    .content {
+        height: auto;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* TODO 便利貼 */
+    .note-box {
+        width: 100%;
+        margin: 40px auto;
+    }
+
+    .note-box ul {
+        padding: 48px 20px 32px;
+        font-size: 1rem;
+    }
+
+    /* 最後四個圖示：由上到下直排 */
+    .example2 {
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+        margin-top: 40px;
+    }
+
+    .example2 .circle a {
+        --icon-size: 120px;
+    }
 }
-
-/*header：縮小左右邊距，右邊留空間給選單圖示*/
-header{
-    padding: 0 64px 0 16px;
-    min-height: 56px;
-}
-
-header h2{
-    font-size: 22px;
-    white-space: nowrap;
-}
-
-/*menu*/
-.menu{
-    position: absolute;
-    right: 16px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 32px;
-    display: block;
-}
-
-.menu:hover{
-    cursor: pointer;
-}
-
-.menu svg{
-    display: block;
-    width: 100%;
-    stroke: rgba(60, 42, 28, 1);
-}
-
-/*nav*/
-nav{
-    font-size: 16px;
-    flex-direction: column;
-}
-
-nav a{
-    margin: 0;
-    border-top: solid 1px var(--themecolor);
-}
-
-/*hero 標題：置中、字級隨螢幕縮放*/
-.swiper-slide h1{
-    top: 50%;
-    left: 50%;
-    width: 90%;
-    text-align: center;
-    font-size: clamp(28px, 9vw, 56px);
-    line-height: 1.2;
-}
-
-/*section*/
-section{
-    width: 92%;
-    margin-top: 48px;
-}
-
-/*article*/
-article{
-    height: auto;
-    flex: none;
-    overflow: hidden;
-}
-
-.content{
-    height: auto;
-    display: flex;
-    flex-direction: column;
-}
-
-/*TODO 便利貼*/
-.note-box{
-    width: 100%;
-    margin: 40px auto;
-}
-
-.note-box ul{
-    padding: 48px 20px 32px;
-    font-size: 1rem;
-}
-
-/*最後四個圖示：由上到下直排*/
-.example2{
-    flex-direction: column;
-    align-items: center;
-    gap: 40px;
-    margin-top: 40px;
-}
-
-.example2 .circle a{
-    --icon-size: 120px;
-}
-
-}
-
