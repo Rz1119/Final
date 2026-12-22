@@ -335,66 +335,6 @@ section:has(.example2) {
     color: var(--white);
 }
 
-/* ===== RWD：平板與手機 ===== */
-@media (max-width: 768px) {
-    header {
-        padding: 0 20px;
-    }
-
-    h1 { font-size: 22px; }
-    nav { font-size: 16px; }
-
-    section {
-        width: 90%;
-    }
-
-    .draw-section {
-        margin-top: 80px;
-    }
-
-    .draw-tube {
-        width: 280px;
-    }
-
-    .draw-trigger span {
-        font-size: 1.1rem;
-    }
-
-    .example2 {
-        --icon-size: 120px;
-        flex-direction: column;
-        align-items: center;
-        gap: 40px;
-        margin-top: 40px;
-    }
-
-    .lightbox {
-        padding: 12px;
-    }
-
-    .lightbox-inner {
-        padding: 12px;
-    }
-
-    .lightbox-close {
-        top: 12px;
-        right: 12px;
-        width: 40px;
-        height: 40px;
-        font-size: 32px;
-    }
-
-    .lightbox-prev,
-    .lightbox-next {
-        width: 36px;
-        height: 36px;
-        font-size: 18px;
-    }
-
-    .lightbox-prev { left: 12px; }
-    .lightbox-next { right: 12px; }
-}
-
 /* ===== 放鬆一下（漂浮酒瓶） ===== */
 .relax-section {
     margin-bottom: 120px;
@@ -538,13 +478,70 @@ section:has(.example2) {
     animation-delay: -3s;
 }
 
-/* 手機版：酒瓶改成由上到下，左右錯開（要放在酒瓶規則後面才會生效） */
+/* ===== RWD：平板與手機（統一放最後） ===== */
 @media (max-width: 768px) {
+    header {
+        padding: 0 20px;
+    }
+
+    h1 { font-size: 22px; }
+    nav { font-size: 16px; }
+
+    section {
+        width: 90%;
+    }
+
+    .draw-section {
+        margin-top: 80px;
+    }
+
+    .draw-tube {
+        width: 280px;
+    }
+
+    .draw-trigger span {
+        font-size: 1.1rem;
+    }
+
+    .example2 {
+        --icon-size: 120px;
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+        margin-top: 40px;
+    }
+
+    .lightbox {
+        padding: 12px;
+    }
+
+    .lightbox-inner {
+        padding: 12px;
+    }
+
+    .lightbox-close {
+        top: 12px;
+        right: 12px;
+        width: 40px;
+        height: 40px;
+        font-size: 32px;
+    }
+
+    .lightbox-prev,
+    .lightbox-next {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+    }
+
+    .lightbox-prev { left: 12px; }
+    .lightbox-next { right: 12px; }
+
     .bottle-field {
         height: auto;
         display: flex;
         flex-direction: column;
-        gap: 40px;
+        gap: 16px;
     }
 
     .bottle-float {
@@ -554,20 +551,75 @@ section:has(.example2) {
         right: auto;
     }
 
-   .bottle-float.fruit-1,
-    .bottle-float.fruit-2,
-    .bottle-float.fruit-3,
-    .bottle-float.fruit-4,
-    .bottle-float.fruit-5,
-    .bottle-float.fruit-6 {
-        width: 36vw;
-        height: 36vw;
+    .bottle-float.bottle-1 {
+        width: 72vw;
+        height: 72vw;
+        align-self: flex-start;
+        margin-left: 2vw;
+        margin-top: 0;
     }
 
-    .fruit-1 { align-self: flex-end; }
-    .fruit-2 { align-self: flex-start; }
-    .fruit-3 { align-self: center; }
-    .fruit-4 { align-self: flex-end; }
-    .fruit-5 { align-self: flex-end; }
-    .fruit-6 { align-self: flex-start; }
+    .bottle-float.bottle-2 {
+        width: 68vw;
+        height: 68vw;
+        align-self: flex-end;
+        margin-right: 3vw;
+        margin-top: -18px;
+    }
+
+    .bottle-float.bottle-3 {
+        width: 74vw;
+        height: 74vw;
+        align-self: flex-start;
+        margin-left: 14vw;
+        margin-top: -12px;
+    }
+
+    .bottle-float.fruit-1 {
+        width: 46vw;
+        height: 46vw;
+        align-self: flex-end;
+        margin-right: 4vw;
+        margin-top: -12px;
+    }
+
+    .bottle-float.fruit-2 {
+        width: 56vw;
+        height: 56vw;
+        align-self: flex-start;
+        margin-left: 2vw;
+        margin-top: -20px;
+    }
+
+    .bottle-float.fruit-3 {
+        width: 52vw;
+        height: 52vw;
+        align-self: flex-end;
+        margin-right: 14vw;
+        margin-top: 8px;
+    }
+
+    .bottle-float.fruit-4 {
+        width: 42vw;
+        height: 42vw;
+        align-self: flex-start;
+        margin-left: 16vw;
+        margin-top: -28px;
+    }
+
+    .bottle-float.fruit-5 {
+        width: 40vw;
+        height: 40vw;
+        align-self: flex-end;
+        margin-right: 0vw;
+        margin-top: -10px;
+    }
+
+    .bottle-float.fruit-6 {
+        width: 44vw;
+        height: 44vw;
+        align-self: flex-start;
+        margin-left: 6vw;
+        margin-top: -24px;
+    }
 }
