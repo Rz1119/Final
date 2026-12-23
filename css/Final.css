@@ -201,7 +201,6 @@ article:has(> .todo-panel) {
     color: rgba(43, 43, 43, 0.786);
 }
 
-
 h3 {
     text-align: center;
     font-size: 1.2rem;
@@ -433,10 +432,8 @@ footer {
         padding-top: 56px; /* 讓出固定 header 的高度，hero 不再被蓋住 */
     }
 
-    /* header：縮小左右邊距，右邊留空間給選單圖示 */
     header {
-        padding: 0 64px 0 16px;
-        min-height: 56px;
+        padding: 0 20px;
     }
 
     header h2 {
@@ -444,35 +441,8 @@ footer {
         white-space: nowrap;
     }
 
-    /* menu */
-    .menu {
-        position: absolute;
-        right: 16px;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 32px;
-        display: block;
-    }
-
-    .menu:hover {
-        cursor: pointer;
-    }
-
-    .menu svg {
-        display: block;
-        width: 100%;
-        stroke: rgba(60, 42, 28, 1);
-    }
-
-    /* nav */
     nav {
         font-size: 16px;
-        flex-direction: column;
-    }
-
-    nav a {
-        margin: 0;
-        border-top: solid 1px var(--themecolor);
     }
 
     /* hero 標題：置中、字級隨螢幕縮放 */
