@@ -16,13 +16,13 @@ document.querySelectorAll('.bottle-viewer').forEach(function (el) {
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     el.appendChild(renderer.domElement);
 
-    // 燈光
+    // 燈光設定（環境光 + 定向光）
     scene.add(new THREE.AmbientLight(0xffffff, 0.6));
     const light = new THREE.DirectionalLight(0xffffff, 2);
     light.position.set(3, 5, 4);
     scene.add(light);
 
-    // 軌跡球控制：XYZ 都能轉
+    // 軌跡球控制：XYZ 都能轉（停用縮放與平移）
     const controls = new TrackballControls(camera, renderer.domElement);
     controls.noZoom = true;
     controls.noPan = true;
@@ -64,7 +64,7 @@ document.querySelectorAll('.bottle-viewer').forEach(function (el) {
         }
     );
 
-    // 跟著容器大小調整
+    // 跟著容器大小調整畫布與相機比例
     function resize() {
         const w = el.clientWidth;
         const h = el.clientHeight;
@@ -84,6 +84,7 @@ document.querySelectorAll('.bottle-viewer').forEach(function (el) {
         visible = entries[0].isIntersecting;
     }).observe(el);
 
+    // 動畫渲染迴圈
     (function animate() {
         requestAnimationFrame(animate);
         if (!visible) return;
@@ -91,3 +92,11 @@ document.querySelectorAll('.bottle-viewer').forEach(function (el) {
         renderer.render(scene, camera);
     })();
 });
+
+/*
+ * bottles.js 功能備註：
+ * - 針對每個 .bottle-viewer 建立獨立的 Three.js 場景、相機與透明抗鋸齒渲染器
+ * - 載入 data-model 指定的 .glb 3D 模型，自動置中並依包圍球等比縮放
+ * - 啟用 TrackballControls 支援自由旋轉，並依容器比例自動調整鏡頭距離
+ * - 透過 ResizeObserver 響應尺寸變化、IntersectionObserver 在離開視窗時暫停渲染以節省效能
+ */

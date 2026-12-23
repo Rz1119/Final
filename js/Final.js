@@ -2,6 +2,7 @@ $(function () {
     const $nav = $("nav");
     const $footer = $("footer");
 
+    // 載入共用導覽列與頁尾（導覽列載入失敗時提供備援連結）
     $nav.load("nav.html", function (_, status) {
         if (status === "error") {
             $nav.html('<a href="p2.html">Take A Break</a>');
@@ -9,6 +10,7 @@ $(function () {
     });
     $footer.load("footer.html");
 
+    // 漢堡選單點擊切換導覽列顯示/收合
     $(".menu").on("click", function () {
         $nav.stop(true, true).slideToggle(200);
     });
@@ -59,6 +61,7 @@ $(function () {
         });
     }
 
+    // 非同步讀取 todo.json 並依完成狀態分流渲染
     $.getJSON("js/todo.json")
         .done(function (data) {
             const todoTasks = data.tasks.filter(task => !task.done);
@@ -72,7 +75,7 @@ $(function () {
             $(".todo-panel ul").html("<li>資料讀取失敗，請確認 js/todo.json</li>");
         });
 
-    // To-Do List 頁籤切換
+    // To-Do List 頁籤切換（未完成 / 已完成）
     $("aside .list").on("click", function () {
         const $this = $(this);
         const panel = $this.data("panel");
@@ -97,6 +100,7 @@ $(function () {
         $lightbox.addClass("is-open").attr("aria-hidden", "false");
     });
 
+    // 燈箱關閉與清空圖片來源
     function closeLightbox() {
         $lightbox.removeClass("is-open").attr("aria-hidden", "true");
         $lightboxImg.attr("src", "");
@@ -116,7 +120,7 @@ $(function () {
         }
     });
 
-    // Swiper
+    // Swiper 輪播初始化
     if (typeof Swiper !== "undefined") {
         new Swiper(".mySwiper", {
             speed: 3000,
@@ -137,3 +141,13 @@ $(function () {
         });
     }
 });
+
+/*
+ * Final.js 功能備註：
+ * - 動態載入共用 nav.html 與 footer.html（含導覽列失敗備援）
+ * - 控制漢堡選單的滑動展開/收合
+ * - 讀取 js/todo.json 並依完成狀態渲染待辦清單與方塊進度條
+ * - 切換待辦清單頁籤（未完成的 / 已完成的）
+ * - 單圖燈箱開啟、關閉（按鈕、背景點擊、Esc 鍵）
+ * - 初始化首頁 Swiper 輪播
+ */
